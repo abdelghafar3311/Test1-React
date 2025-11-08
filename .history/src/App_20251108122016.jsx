@@ -1,0 +1,39 @@
+import React, { useState } from "react";
+
+import { IoMdCheckmark } from "react-icons/io";
+import "./App.css";
+
+function App() {
+  // checked data
+  const [checked, setChecked] = useState("");
+  return (
+    <div className="App">
+      <div>
+        <header>
+          <p>All Pages</p>
+          <span
+            onClick={() =>
+              setChecked(checked === "main" ? "" : !checked ? "main" : "")
+            }
+            className={`checkbox ${checked === "main" ? "active" : ""}`}
+          >
+            <span>
+              <IoMdCheckmark />
+            </span>
+          </span>
+        </header>
+        <ul>
+          <li>
+            <p>page 1</p>
+            <input type="checkbox" />
+          </li>
+        </ul>
+        <footer>
+          <button>Done</button>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+export default App;
